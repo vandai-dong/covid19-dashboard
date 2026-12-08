@@ -1,5 +1,9 @@
 # US COVID-19 Dashboard
 
+## [Open the live dashboard](https://covid19-dashboard-sooty.vercel.app/)
+
+[Streamlit Community Cloud fallback](https://covid19dashboard-5xwljm44ofcgzkk25gse8k.streamlit.app/) · Either app may take a few seconds to wake up after being idle.
+
 [![CI](https://github.com/vandai-dong/Covid19_Dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/vandai-dong/Covid19_Dashboard/actions/workflows/ci.yml)
 
 An interactive Streamlit dashboard for exploring the US COVID-19 pandemic: cases and deaths over time, regional
@@ -8,9 +12,6 @@ patterns, per-capita comparisons, and hospital impact. It started as an R Shiny 
 
 **Historical data:** This dashboard does not show current conditions. Case and death data ends March 23, 2023;
 hospital data ends February 17, 2024. The app displays the latest dates available in its loaded datasets.
-
-**Live demo:** [open the app](https://covid19dashboard-5xwljm44ofcgzkk25gse8k.streamlit.app/)
-(hosted on Streamlit Community Cloud; it may take a few seconds to wake up if it has been idle)
 
 <p align="center">
   <img src="docs/overview.png" alt="Overview page: US headline numbers and top states" width="880">

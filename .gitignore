@@ -16,3 +16,5 @@ __pycache__/
 
 # Large raw downloads (rebuilt by `python -m src.etl --download-hhs`)
 data/raw/
+.vercel
+.env*

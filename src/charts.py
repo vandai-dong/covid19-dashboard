@@ -33,6 +33,24 @@ def line_chart(
 
 def show(fig: go.Figure) -> None:
     st.plotly_chart(fig, width="stretch")
+    rows = []
+    frames = fig.frames or [None]
+    for frame in frames:
+        for trace in (frame.data if frame else fig.data):
+            x = trace.x if hasattr(trace, "x") and trace.x is not None else getattr(trace, "locations", None)
+            y = trace.y if hasattr(trace, "y") and trace.y is not None else getattr(trace, "z", None)
+            if x is None or y is None:
+                continue
+            for a, b in zip(x, y, strict=False):
+                rows.append({"Frame": frame.name if frame else "", "Series": trace.name or "Value", "Date or location": a, "Value": b})
+    if rows:
+        x_label = fig.layout.xaxis.title.text or "Date or location"
+        y_label = fig.layout.yaxis.title.text or "Value (see chart legend)"
+        st.caption(f"Chart data: {x_label}; {y_label}. The table below contains the displayed values.")
+        table = pd.DataFrame(rows).rename(columns={"Date or location": x_label, "Value": y_label})
+        with st.expander("View chart data"):
+            st.dataframe(table, hide_index=True, width="stretch")
+            st.download_button("Download chart data (CSV)", table.to_csv(index=False), "chart_data.csv", "text/csv", key=f"chart_csv_{id(fig)}")
 
 
 def metric_card(label: str, value: int | float, delta_pct: float | None = None, *, inverse: bool = True) -> None:
